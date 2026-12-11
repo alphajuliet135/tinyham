@@ -63,12 +63,20 @@ Backend (Phase 2, small Node service)
 - Day/night lighting based on real sun position, weather (METAR).
 - Daily stats panel (movements, busiest runway, top airlines).
 
-## Prerequisites
+## Status
 
-- **Network access** for the dev environment: `overpass-api.de`, `opendata.adsb.fi`, `api.adsb.lol`, `api.adsbdb.com` (currently blocked here).
-- **CORS check** on the ADS-B feeds → decides whether Phase 1 needs the proxy.
-- **ToS check** of hamburg-airport.de before Phase 2 scraping.
-- Domain name (e.g. `tinyham.de`) – optional.
+**Phase 1 implemented** (v0.1): model from OSM, live aircraft, aircraft card, DE/EN.
+
+Findings:
+- adsb.lol / adsb.fi send **no CORS headers** → a proxy is required from day one (`functions/api/aircraft.js`, Cloudflare Pages Function).
+- adsbdb **is** CORS-enabled and also returns **callsign routes** (origin → destination), so part of Phase 2 works without scraping.
+- OSM runways are split into several ways; the build script joins them.
+
+Open:
+- Deploy to Cloudflare Pages; domain (e.g. `tinyham.de`) optional.
+- ToS check of hamburg-airport.de before Phase 2 gate scraping.
+- Plane models per type (narrow/wide body), airline liveries.
+- Labels for nearby aircraft, URL with selected aircraft.
 
 ## Risks
 

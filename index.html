@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tiny HAM – Hamburg Airport live als Miniaturmodell</title>
+    <meta
+      name="description"
+      content="Der Hamburger Flughafen als kleines Modell im Browser. Echte Flugzeuge in Echtzeit: Anflüge, Starts und Rollverkehr."
+    />
+    <meta name="theme-color" content="#f3f8f5" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="panel title">
+      <h1>Tiny HAM</h1>
+      <p data-i18n="subtitle">Hamburg Airport, klein und live</p>
+      <p class="status" id="status" data-i18n="loading">Lade …</p>
+    </header>
+
+    <aside class="panel card" id="card" hidden>
+      <button class="close" id="card-close" aria-label="Schließen">×</button>
+      <h2 id="card-title"></h2>
+      <p class="sub" id="card-sub"></p>
+      <dl id="card-data"></dl>
+      <p class="note" id="card-note"></p>
+    </aside>
+
+    <footer class="panel credits">
+      <span data-i18n="data">Daten</span>:
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>,
+      <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a>,
+      <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>,
+      <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a>
+      · <span data-i18n="idea">Idee</span>:
+      <a href="https://tinysfo.com/" target="_blank" rel="noopener">Tiny SFO</a>,
+      <a href="https://tinyvie.at/" target="_blank" rel="noopener">Tiny VIE</a>
+      · <span data-i18n="disclaimer">Kein Angebot des Hamburg Airport. Nicht zur Navigation.</span>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
